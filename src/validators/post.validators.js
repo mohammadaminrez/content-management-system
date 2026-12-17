@@ -1,4 +1,4 @@
-import { body } from 'express-validator';
+import { body, param } from 'express-validator';
 import { AvailablePostStatuses } from '../utils/constants.js';
 
 const createPostValidator = () => [
@@ -40,4 +40,6 @@ const createPostValidator = () => [
     .withMessage(`Status must be one of: ${AvailablePostStatuses.join(', ')}`),
 ];
 
-export { createPostValidator };
+const postIdValidator = () => [param('postId').isMongoId().withMessage('Invalid post id')];
+
+export { createPostValidator, postIdValidator };
