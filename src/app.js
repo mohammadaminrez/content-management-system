@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import healthCheckRouter from './routes/healthcheck.routes.js';
+import postRouter from './routes/post.routes.js';
 import { logger } from './utils/logger.js';
 
 const app = express();
@@ -30,5 +31,6 @@ app.use(
 
 // Routes
 app.use('/api/v1/healthcheck', healthCheckRouter);
+app.use('/api/v1/posts', postRouter);
 
 export default app;
