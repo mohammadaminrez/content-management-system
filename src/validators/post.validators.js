@@ -44,6 +44,7 @@ const createPostValidator = () => [
     .withMessage('Each hashtag must be a string')
     .bail()
     .trim()
+    .toLowerCase()
     .notEmpty()
     .withMessage('Hashtags cannot be empty')
     .bail()
