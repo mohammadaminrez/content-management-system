@@ -31,4 +31,16 @@ const publishPost = async (req, res) => {
   res.status(200).json(new ApiResponse(200, post, 'Post published successfully'));
 };
 
-export { createPost, publishPost };
+const deletePost = async (req, res) => {
+  const { postId } = req.params;
+
+  const post = await Post.findByIdAndDelete(postId);
+
+  if (!post) {
+    throw new ApiError(404, 'Post not found');
+  }
+
+  res.status(200).json(new ApiResponse(200, post, 'Post deleted successfully'));
+};
+
+export { createPost, publishPost, deletePost };
