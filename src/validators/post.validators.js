@@ -1,4 +1,4 @@
-import { body, param } from 'express-validator';
+import { body, param, query } from 'express-validator';
 import { AvailablePostStatuses, PostLimits } from '../utils/constants.js';
 
 const createPostValidator = () => [
@@ -58,6 +58,27 @@ const createPostValidator = () => [
     .withMessage(`Status must be one of: ${AvailablePostStatuses.join(', ')}`),
 ];
 
+const getPostsValidator = () => [
+  query('hashtags')
+    .optional()
+    .toArray()
+    .isArray({ max: PostLimits.HASHTAGS_MAX })
+    .withMessage(`You can filter by at most ${PostLimits.HASHTAGS_MAX} hashtags`)
+    .bail()
+    .custom((hashtags) => hashtags.every((hashtag) => typeof hashtag === 'string'))
+    .withMessage('Each hashtag must be a string')
+    .bail()
+    .trim()
+    .customSanitizer((hashtags) => hashtags.map((hashtag) => hashtag.toLowerCase()))
+    .notEmpty()
+    .withMessage('Hashtags cannot be empty')
+    .bail()
+    .isLength({ min: PostLimits.HASHTAG_MIN, max: PostLimits.HASHTAG_MAX })
+    .withMessage(
+      `Each hashtag must be between ${PostLimits.HASHTAG_MIN} and ${PostLimits.HASHTAG_MAX} characters`,
+    ),
+];
+
 const postIdValidator = () => [param('postId').isMongoId().withMessage('Invalid post id')];
 
-export { createPostValidator, postIdValidator };
+export { createPostValidator, getPostsValidator, postIdValidator };

@@ -1,10 +1,24 @@
+import { matchedData } from 'express-validator';
 import { Post } from '../models/post.models.js';
 import { ApiError } from '../utils/api-error.js';
 import { ApiResponse } from '../utils/api-response.js';
 import { PostStatusEnum } from '../utils/constants.js';
 
-const createPost = async (req, res) => {
+const getPosts = async (req, res) => {
+  const { hashtags } = matchedData(req, { locations: ['query'] });
 
+  const filter = { status: PostStatusEnum.PUBLISHED };
+
+  if (hashtags?.length) {
+    filter.hashtags = { $in: hashtags }; // or $all
+  }
+
+  const posts = await Post.find(filter).sort({ createdAt: -1 });
+
+  res.status(200).json(new ApiResponse(200, posts, 'Posts fetched successfully'));
+};
+
+const createPost = async (req, res) => {
   const { title, body, hashtags, status } = req.body;
 
   const post = await Post.create({ title, body, hashtags, status });
@@ -43,4 +57,4 @@ const deletePost = async (req, res) => {
   res.status(200).json(new ApiResponse(200, post, 'Post deleted successfully'));
 };
 
-export { createPost, publishPost, deletePost };
+export { getPosts, createPost, publishPost, deletePost };
