@@ -10,7 +10,7 @@ const getPosts = async (req, res) => {
   const filter = { status: PostStatusEnum.PUBLISHED };
 
   if (hashtags?.length) {
-    filter.hashtags = { $in: hashtags }; // or $all
+    filter.hashtags = { $in: hashtags };
   }
 
   const posts = await Post.find(filter).sort({ createdAt: -1 });
