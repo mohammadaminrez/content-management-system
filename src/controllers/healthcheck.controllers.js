@@ -3,7 +3,6 @@ import { ApiResponse } from '../utils/api-response.js';
 import { ApiError } from '../utils/api-error.js';
 
 const healthCheck = async (req, res) => {
-
   if (mongoose.connection.readyState !== 1) {
     throw new ApiError(503, 'Database is not connected');
   }
