@@ -2,7 +2,7 @@ import 'dotenv/config';
 import app from './app.js';
 import connectDB from './db/index.js';
 
-const port = process.env.PORT;
+const port = process.env.PORT || 8080;
 
 connectDB().then(() => {
   app.listen(port, () => {
