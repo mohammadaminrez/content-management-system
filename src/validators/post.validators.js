@@ -1,5 +1,5 @@
 import { body, param } from 'express-validator';
-import { AvailablePostStatuses } from '../utils/constants.js';
+import { AvailablePostStatuses, PostLimits } from '../utils/constants.js';
 
 const createPostValidator = () => [
   body('title')
@@ -11,7 +11,12 @@ const createPostValidator = () => [
     .bail()
     .trim()
     .notEmpty()
-    .withMessage('Title cannot be empty'),
+    .withMessage('Title cannot be empty')
+    .bail()
+    .isLength({ min: PostLimits.TITLE_MIN, max: PostLimits.TITLE_MAX })
+    .withMessage(
+      `Title must be between ${PostLimits.TITLE_MIN} and ${PostLimits.TITLE_MAX} characters`,
+    ),
 
   body('body')
     .exists()
@@ -22,9 +27,17 @@ const createPostValidator = () => [
     .bail()
     .trim()
     .notEmpty()
-    .withMessage('Body cannot be empty'),
+    .withMessage('Body cannot be empty')
+    .bail()
+    .isLength({ min: PostLimits.BODY_MIN, max: PostLimits.BODY_MAX })
+    .withMessage(
+      `Body must be between ${PostLimits.BODY_MIN} and ${PostLimits.BODY_MAX} characters`,
+    ),
 
-  body('hashtags').optional().isArray().withMessage('Hashtags must be an array of strings'),
+  body('hashtags')
+    .optional()
+    .isArray({ max: PostLimits.HASHTAGS_MAX })
+    .withMessage(`Hashtags must be an array of at most ${PostLimits.HASHTAGS_MAX} strings`),
 
   body('hashtags.*')
     .isString()
@@ -32,7 +45,12 @@ const createPostValidator = () => [
     .bail()
     .trim()
     .notEmpty()
-    .withMessage('Hashtags cannot be empty'),
+    .withMessage('Hashtags cannot be empty')
+    .bail()
+    .isLength({ min: PostLimits.HASHTAG_MIN, max: PostLimits.HASHTAG_MAX })
+    .withMessage(
+      `Each hashtag must be between ${PostLimits.HASHTAG_MIN} and ${PostLimits.HASHTAG_MAX} characters`,
+    ),
 
   body('status')
     .optional()

@@ -1,5 +1,10 @@
 import mongoose, { Schema } from 'mongoose';
-import { AvailablePostStatuses, DEFAULT_AUTHOR, DEFAULT_POST_STATUS } from '../utils/constants.js';
+import {
+  AvailablePostStatuses,
+  DEFAULT_AUTHOR,
+  DEFAULT_POST_STATUS,
+  PostLimits,
+} from '../utils/constants.js';
 
 const postSchema = new Schema(
   {
@@ -7,14 +12,31 @@ const postSchema = new Schema(
       type: String,
       required: true,
       trim: true,
+      minlength: PostLimits.TITLE_MIN,
+      maxlength: PostLimits.TITLE_MAX,
     },
     body: {
       type: String,
       required: true,
+      trim: true,
+      minlength: PostLimits.BODY_MIN,
+      maxlength: PostLimits.BODY_MAX,
     },
     hashtags: {
-      type: [{ type: String, trim: true, lowercase: true }],
+      type: [
+        {
+          type: String,
+          trim: true,
+          lowercase: true,
+          minlength: PostLimits.HASHTAG_MIN,
+          maxlength: PostLimits.HASHTAG_MAX,
+        },
+      ],
       default: [],
+      validate: {
+        validator: (hashtags) => hashtags.length <= PostLimits.HASHTAGS_MAX,
+        message: `A post can have at most ${PostLimits.HASHTAGS_MAX} hashtags`,
+      },
     },
     status: {
       type: String,
