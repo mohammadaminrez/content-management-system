@@ -1,8 +1,10 @@
 import express from 'express';
 import cors from 'cors';
+import swaggerUi from 'swagger-ui-express';
 import healthCheckRouter from './routes/healthcheck.routes.js';
 import postRouter from './routes/post.routes.js';
 import { logger } from './utils/logger.js';
+import { openApiSpec } from './docs/openapi.js';
 import { errorHandler, notFoundHandler } from './middlewares/error.middleware.js';
 
 const app = express();
@@ -33,6 +35,9 @@ app.use(
 // Routes
 app.use('/api/v1/healthcheck', healthCheckRouter);
 app.use('/api/v1/posts', postRouter);
+
+// API docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 // Error handling (must come after all routes)
 app.use(notFoundHandler);
