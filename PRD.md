@@ -35,23 +35,16 @@
 **Post Routes** (`/api/v1/posts/`)
 
 - `GET /` - List public posts (query: `hashtags` to filter)
-- `POST /` - Create post (secured)
-- `PATCH /:postId/publish` - Publish post (secured)
-- `DELETE /:postId` - Delete post (secured)
+- `POST /` - Create post
+- `PATCH /:postId/publish` - Publish post
+- `DELETE /:postId` - Delete post
 
 #### 4.2 Permission Matrix
 
-| Feature                 | Reader | Editor (token) |
-| ----------------------- | ------ | -------------- |
-| List Public Posts       | ✓      | ✓              |
-| Filter Posts by Hashtag | ✓      | ✓              |
-| Create Post             | ✗      | ✓              |
-| Publish Post            | ✗      | ✓              |
-| Delete Post             | ✗      | ✓              |
-
-
-### 5. Security Features
-
-- No authentication system
-- Secured calls use a hardcoded token sent as `Authorization: Bearer <token>`
-- The token is listed in the documentation
+| Feature                 | Reader | Editor |
+| ----------------------- | ------ | ------ |
+| List Public Posts       | ✓      | ✓      |
+| Filter Posts by Hashtag | ✓      | ✓      |
+| Create Post             | ✗      | ✓      |
+| Publish Post            | ✗      | ✓      |
+| Delete Post             | ✗      | ✓      |
