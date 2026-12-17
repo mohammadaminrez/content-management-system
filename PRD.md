@@ -49,32 +49,9 @@
 | Publish Post            | ✗      | ✓              |
 | Delete Post             | ✗      | ✓              |
 
-#### 4.3 Data Models
-
-**Post:**
-
-- `id` - Unique identifier
-- `title` - Post title
-- `body` - Post content
-- `hashtags` - List of hashtags
-- `status` - Post status, default `draft`
-- `author` - Always `Brian Fox`
-
-**Post Status:**
-
-- `draft` - Not public
-- `published` - Public
 
 ### 5. Security Features
 
 - No authentication system
 - Secured calls use a hardcoded token sent as `Authorization: Bearer <token>`
 - The token is listed in the documentation
-
-### 6. Success Criteria
-
-- Client developers can show the list of public posts
-- Client developers can create a post with title, body, hashtags and status
-- New posts default to `draft` and always have author "Brian Fox"
-- Client developers can publish and delete a post
-- Readers can filter posts by hashtags
