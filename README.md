@@ -1,11 +1,17 @@
-## Setup
+# Blog & CMS Backend
+
+Backend API for a blog and a content management system.
+Built with Node.js, Express 5, MongoDB (Mongoose) and express-validator.
+
+## Run
 
 ```bash
 npm install
-cp .env.example .env   # set MONGODB_URI
 npm run dev            # http://localhost:8080
 npm test               # tests (in-memory MongoDB)
 ```
+
+Set `MONGODB_URI` in `.env` (see `.env.example`); without it the server exits on startup.
 
 # Product Requirements Document (PRD)
 
