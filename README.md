@@ -15,13 +15,9 @@ Set `MONGODB_URI` in `.env` (see `.env.example`); without it the server exits on
 
 # Product Requirements Document (PRD)
 
-## Blog & CMS Backend
-
 ### 1. Product Overview
 
-**Product Name:** Blog & CMS Backend  
-**Version:** 1.0.0  
-**Product Type:** Backend API for a Blog and a Content Management System
+**Version:** 1.0.0
 
 ### 2. Target Users
 
@@ -64,9 +60,8 @@ Set `MONGODB_URI` in `.env` (see `.env.example`); without it the server exits on
 
 #### 4.2 Testing
 
-- **Automated tests:** `npm test` runs the endpoint tests (Vitest + Supertest)
-  against an in-memory MongoDB.
+- **Automated tests:** `npm test` runs the endpoint tests (Vitest + Supertest).
 - **Postman:** `Postman/Content Management System API.postman_collection.json`
   has a request for every endpoint, including the error cases, with tests on
-  each. Import it, start the server (`npm run dev`), and run the whole
+  each. Import it, start the server, and run the whole
   collection in order.
