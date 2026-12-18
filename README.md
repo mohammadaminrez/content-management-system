@@ -1,3 +1,12 @@
+## Setup
+
+```bash
+npm install
+cp .env.example .env   # set MONGODB_URI
+npm run dev            # http://localhost:8080
+npm test               # tests (in-memory MongoDB)
+```
+
 # Product Requirements Document (PRD)
 
 ## Blog & CMS Backend
